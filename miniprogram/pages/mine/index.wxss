@@ -1,0 +1,20 @@
+/**pages/mine/index.wxss**/
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+}
+
+.env-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20rpx;
+  background: #f6f8fa;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+}

@@ -1,0 +1,32 @@
+/**pages/bank/index.wxss**/
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #6b7280;
+  border-radius: 12rpx;
+}
+
+.tab.active {
+  background: #eef3fe;
+  color: #2b6de5;
+  font-weight: 600;
+}
+
+.qcard {
+  padding: 24rpx 28rpx;
+}
+
+.tag-ok {
+  background: #eaf7f0;
+  color: #1a9c5b;
+}

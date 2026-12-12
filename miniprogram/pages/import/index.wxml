@@ -1,0 +1,39 @@
+<!--pages/import/index.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">粘贴题目</view>
+    <view class="muted" style="margin-bottom:16rpx">
+      直接从试卷或文档复制。多道题之间用 --- 分隔，答案写「答案：A」，解析写「解析：...」，知识点写「知识点：函数单调性」。
+    </view>
+    <textarea
+      class="input-area"
+      placeholder="把题目粘到这里…"
+      value="{{text}}"
+      bindinput="onInput"
+      maxlength="-1"
+      auto-height
+    ></textarea>
+    <view class="row" style="gap:16rpx;margin-top:20rpx">
+      <view class="btn btn-ghost" style="flex:1" bindtap="fillDemo">填入示例</view>
+      <view class="btn btn-ghost" style="flex:1" bindtap="chooseImage">拍照导入</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{preview.length}}">
+    <view class="card-title">解析结果（{{preview.length}} 题）</view>
+    <view class="preview-item" wx:for="{{preview}}" wx:key="stem">
+      <view class="stem">{{item.stem}}</view>
+      <view class="opt" wx:for="{{item.options}}" wx:for-item="opt" wx:key="key">
+        <view class="key">{{opt.key}}</view>
+        <view class="opt-text">{{opt.text}}</view>
+      </view>
+      <view class="muted" style="margin-top:12rpx" wx:if="{{item.answer}}">答案：{{item.answer}}</view>
+      <view class="analysis" wx:if="{{item.analysis}}">{{item.analysis}}</view>
+    </view>
+  </view>
+
+  <view class="row" style="gap:16rpx">
+    <view class="btn btn-ghost" style="flex:1" bindtap="doParse">解析预览</view>
+    <view class="btn" style="flex:1" bindtap="save">保存到题库</view>
+  </view>
+</view>

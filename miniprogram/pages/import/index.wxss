@@ -1,0 +1,25 @@
+/**pages/import/index.wxss**/
+.input-area {
+  width: 100%;
+  min-height: 260rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  background: #f6f8fa;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.preview-item {
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid #f2f4f7;
+}
+
+.preview-item:last-child {
+  border-bottom: none;
+}
+
+.opt-text {
+  flex: 1;
+  line-height: 1.6;
+}

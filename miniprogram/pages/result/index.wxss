@@ -1,0 +1,33 @@
+/**pages/result/index.wxss**/
+.stat-num {
+  font-size: 52rpx;
+  font-weight: 700;
+  margin-top: 8rpx;
+}
+
+.ring {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 8rpx solid #2b6de5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2b6de5;
+}
+
+.res-item {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f2f4f7;
+}
+
+.res-item:last-child {
+  border-bottom: none;
+}
+
+.tag-bad {
+  background: #fdecec;
+  color: #e8453c;
+}

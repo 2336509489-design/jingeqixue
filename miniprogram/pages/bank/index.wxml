@@ -1,0 +1,31 @@
+<!--pages/bank/index.wxml-->
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">全部</view>
+    <view class="tab {{tab === 'wrong' ? 'active' : ''}}" data-tab="wrong" bindtap="switchTab">待复习</view>
+    <view class="tab {{tab === 'mastered' ? 'active' : ''}}" data-tab="mastered" bindtap="switchTab">已掌握</view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="card">
+    <view class="empty">这里还没有题目</view>
+    <view class="btn btn-ghost" bindtap="goImport">导入错题</view>
+  </view>
+
+  <view
+    wx:for="{{list}}"
+    wx:key="id"
+    class="card qcard"
+    data-id="{{item.id}}"
+    bindtap="openItem"
+    bindlongpress="onLongPress"
+  >
+    <view class="stem">{{item.stem}}</view>
+    <view class="row" style="margin-top:16rpx;flex-wrap:wrap">
+      <view class="tag" wx:for="{{item.knowledge}}" wx:for-item="k" wx:key="*this">{{k}}</view>
+      <view class="tag {{item.mastered ? 'tag-ok' : ''}}" wx:if="{{item.wrongCount > 0}}">
+        错 {{item.wrongCount}} 次
+      </view>
+      <view class="tag tag-ok" wx:if="{{item.mastered}}">已掌握</view>
+    </view>
+  </view>
+</view>

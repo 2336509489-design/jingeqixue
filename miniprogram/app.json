@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/import/index",
+    "pages/bank/index",
+    "pages/practice/index",
+    "pages/result/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "backgroundColor": "#F4F6F8",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "菁莪启学",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8A8F99",
+    "selectedColor": "#2B6DE5",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/bank/index",
+        "text": "题库"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

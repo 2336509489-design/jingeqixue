@@ -1,0 +1,32 @@
+<!--pages/result/index.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="row between">
+      <view>
+        <view class="muted">本次练习</view>
+        <view class="stat-num">{{correct}} / {{total}}</view>
+      </view>
+      <view class="ring">{{acc}}%</view>
+    </view>
+    <view class="muted" style="margin-top:12rpx">正确率 {{acc}}%，错题已经自动加入待复习队列。</view>
+  </view>
+
+  <view class="card" wx:if="{{results.length}}">
+    <view class="card-title">逐题回顾</view>
+    <view class="res-item" wx:for="{{results}}" wx:key="stem">
+      <view class="stem">{{item.stem}}</view>
+      <view class="muted" wx:if="{{item.answer}}">
+        答案 {{item.answer}}<block wx:if="{{item.selected}}">，你选了 {{item.selected}}</block>
+      </view>
+      <view class="tag {{item.correct ? 'tag-ok' : 'tag-bad'}}" style="margin-top:12rpx">
+        {{item.correct ? '正确' : '做错'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="row" style="gap:16rpx">
+    <view class="btn btn-ghost" style="flex:1" bindtap="goHome">回首页</view>
+    <view class="btn" style="flex:1" bindtap="again">继续复习</view>
+  </view>
+  <view class="btn btn-ghost" style="margin-top:16rpx" bindtap="goBank">去题库</view>
+</view>

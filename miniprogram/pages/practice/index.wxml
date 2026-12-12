@@ -1,0 +1,40 @@
+<!--pages/practice/index.wxml-->
+<view class="container" wx:if="{{current}}">
+  <view class="row between" style="margin-bottom:20rpx">
+    <view class="muted">{{progress}} / {{total}}</view>
+    <view class="muted" wx:if="{{current.knowledge.length}}">{{current.knowledge[0]}}</view>
+  </view>
+
+  <view class="card">
+    <view class="stem">{{current.stem}}</view>
+
+    <block wx:if="{{hasOptions}}">
+      <view
+        wx:for="{{current.options}}"
+        wx:key="key"
+        class="opt {{submitted && item.key === current.answer && submitted ? 'right' : ''}} {{submitted && item.key === selected && item.key !== current.answer ? 'wrong' : ''}} {{!submitted && item.key === selected ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="choose"
+      >
+        <view class="key">{{item.key}}</view>
+        <view class="opt-text">{{item.text}}</view>
+      </view>
+    </block>
+
+    <view wx:if="{{submitted}}" class="analysis">
+      <view wx:if="{{current.answer}}">答案：{{current.answer}}</view>
+      <view wx:if="{{current.analysis}}">{{current.analysis}}</view>
+      <view wx:if="{{!current.analysis && !current.answer}}">这道题还没有解析，可以手动补上。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!submitted}}" class="btn" bindtap="submit">提交答案</view>
+
+  <block wx:if="{{submitted}}">
+    <view wx:if="{{!hasOptions}}" class="row" style="gap:16rpx;margin-bottom:24rpx">
+      <view class="btn btn-ghost" style="flex:1" data-correct="1" bindtap="selfJudge">做对了</view>
+      <view class="btn btn-danger" style="flex:1" data-correct="0" bindtap="selfJudge">做错了</view>
+    </view>
+    <view class="btn" bindtap="next">{{progress === total ? '查看结果' : '下一题'}}</view>
+  </block>
+</view>

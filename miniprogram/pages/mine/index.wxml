@@ -1,0 +1,44 @@
+<!--pages/mine/index.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="row between">
+      <view class="card-title">学习数据</view>
+      <view class="muted">{{envFrom}}</view>
+    </view>
+    <view class="row" style="margin-top:20rpx">
+      <view class="stat">
+        <view class="stat-num">{{stats.total}}</view>
+        <view class="muted">题目</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{stats.wrong}}</view>
+        <view class="muted">待复习</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{stats.todayAccuracy}}%</view>
+        <view class="muted">今日正确率</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">云开发环境（可选）</view>
+    <view class="muted" style="margin-bottom:16rpx">
+      不填也能用，题目存在手机本地。填了环境 ID 之后，题库和 AI 出题会走云端。
+    </view>
+    <input
+      class="env-input"
+      placeholder="例如 cloud1-xxxxxx"
+      value="{{envId}}"
+      bindinput="onEnvInput"
+    />
+    <view class="btn" style="margin-top:20rpx" bindtap="saveEnv">保存环境 ID</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">关于</view>
+    <view class="muted">{{appName}} {{version}}</view>
+    <view class="muted" style="margin-top:8rpx">错题驱动 · 同类练习</view>
+    <view class="btn btn-danger" style="margin-top:24rpx" bindtap="clearAll">清空本地数据</view>
+  </view>
+</view>
